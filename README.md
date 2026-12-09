@@ -144,9 +144,9 @@ From `lockwatch scan fixtures/lockfiles/mixed.json --offline --cache-dir fixture
 ```
 PACKAGE                     LEVEL     SCORE  RULES
 lwfx-steal-env-token@1.0.0  critical    100  LW001, LW004, LW005
+lwfx-curl-pipe-sh@1.0.0     high         63  LW001, LW002, LW004
 lwfx-tampered@1.0.0         high         60  LW012
 lwfx-cp-in-helper@1.0.0     medium       33  LW001, LW003
-lwfx-curl-pipe-sh@1.0.0     medium       33  LW001, LW002
 lwfx-obf-entropy@1.0.0      low          24  LW006, LW007
 expresss@1.0.0              low          12  LW008
 lwfx-new-maintainer@1.0.0   low          12  LW010
