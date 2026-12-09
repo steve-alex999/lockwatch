@@ -72,8 +72,14 @@ describe.skipIf(!bin)("API + real lockwatch binary (offline fixtures)", () => {
     expect(res.statusCode).toBe(200);
     const rules = new Set<string>();
     for (const p of res.json().packages) for (const f of p.findings) rules.add(f.rule_id);
+    // LW009 (very new version) depends on today's date and the API has no
+    // --now option, so its fixture stops being "new" a week after it was
+    // made. The Rust fixture tests cover LW009 with a fixed --now.
+    rules.delete("LW009");
     expect([...rules].sort()).toEqual(
-      Array.from({ length: 12 }, (_, i) => `LW${String(i + 1).padStart(3, "0")}`),
+      Array.from({ length: 12 }, (_, i) => `LW${String(i + 1).padStart(3, "0")}`).filter(
+        (id) => id !== "LW009",
+      ),
     );
   });
 
