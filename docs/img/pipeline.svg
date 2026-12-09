@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="228" viewBox="0 0 880 228" role="img" aria-labelledby="t d">
+  <title id="t">How a lockwatch scan works</title>
+  <desc id="d">Five steps: read the lockfile, fetch and verify every tarball, unpack safely, analyse with 12 rules, score and report. Nothing is executed at any step.</desc>
+  <style>
+    .t1 { fill: #1f2328; }
+    .t2 { fill: #59636e; }
+    .rail { stroke: #d0d7de; }
+    .dot { fill: #257de0; }
+    .ring { fill: #ffffff; }
+    .strip { fill: #f6f8fa; stroke: #d0d7de; }
+    .shield { fill: #008a17; }
+    @media (prefers-color-scheme: dark) {
+      .t1 { fill: #e6edf3; }
+      .t2 { fill: #9198a1; }
+      .rail { stroke: #3d444d; }
+      .dot { fill: #338ced; }
+      .ring { fill: #0d1117; }
+      .strip { fill: #161b22; stroke: #3d444d; }
+      .shield { fill: #0aac23; }
+    }
+  </style>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <line x1="88" y1="40" x2="792" y2="40" stroke-width="3" class="rail"/>
+    <circle cx="88" cy="40" r="25" class="ring"/>
+    <circle cx="88" cy="40" r="21" class="dot"/>
+    <text x="88" y="46.5" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1</text>
+    <text x="88" y="94" text-anchor="middle" font-size="16" font-weight="700" class="t1">Read lockfile</text>
+    <text x="88" y="117" text-anchor="middle" font-size="13" class="t2">every package it</text>
+    <text x="88" y="135" text-anchor="middle" font-size="13" class="t2">resolves to</text>
+    <circle cx="264" cy="40" r="25" class="ring"/>
+    <circle cx="264" cy="40" r="21" class="dot"/>
+    <text x="264" y="46.5" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">2</text>
+    <text x="264" y="94" text-anchor="middle" font-size="16" font-weight="700" class="t1">Fetch + verify</text>
+    <text x="264" y="117" text-anchor="middle" font-size="13" class="t2">parallel downloads,</text>
+    <text x="264" y="135" text-anchor="middle" font-size="13" class="t2">integrity hash checked</text>
+    <circle cx="440" cy="40" r="25" class="ring"/>
+    <circle cx="440" cy="40" r="21" class="dot"/>
+    <text x="440" y="46.5" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">3</text>
+    <text x="440" y="94" text-anchor="middle" font-size="16" font-weight="700" class="t1">Unpack safely</text>
+    <text x="440" y="117" text-anchor="middle" font-size="13" class="t2">size, path and</text>
+    <text x="440" y="135" text-anchor="middle" font-size="13" class="t2">symlink limits</text>
+    <circle cx="616" cy="40" r="25" class="ring"/>
+    <circle cx="616" cy="40" r="21" class="dot"/>
+    <text x="616" y="46.5" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">4</text>
+    <text x="616" y="94" text-anchor="middle" font-size="16" font-weight="700" class="t1">Analyse</text>
+    <text x="616" y="117" text-anchor="middle" font-size="13" class="t2">parse JS once (oxc),</text>
+    <text x="616" y="135" text-anchor="middle" font-size="13" class="t2">run 12 rules on all cores</text>
+    <circle cx="792" cy="40" r="25" class="ring"/>
+    <circle cx="792" cy="40" r="21" class="dot"/>
+    <text x="792" y="46.5" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">5</text>
+    <text x="792" y="94" text-anchor="middle" font-size="16" font-weight="700" class="t1">Score + report</text>
+    <text x="792" y="117" text-anchor="middle" font-size="13" class="t2">risk score 0 to 100,</text>
+    <text x="792" y="135" text-anchor="middle" font-size="13" class="t2">table or JSON</text>
+    <rect x="18" y="164" width="844" height="48" rx="12" class="strip" stroke-width="1.5"/>
+    <path d="M52 176 L66 181 L66 191 C66 199 60 204 52 207 C44 204 38 199 38 191 L38 181 Z" class="shield"/>
+    <path d="M46 191 L50.5 195.5 L58.5 186.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="80" y="193" font-size="14.5" class="t1"><tspan font-weight="700">Nothing is ever executed:</tspan> no <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">npm install</tspan>, no <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">node</tspan>, no lifecycle scripts. A test checks it on every CI run.</text>
+  </g>
+</svg>
