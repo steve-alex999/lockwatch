@@ -99,6 +99,6 @@ describe.skipIf(!bin)("API + real lockwatch binary (offline fixtures)", () => {
       await sleep(100);
     }
     expect(job.status).toBe("done");
-    expect(job.report.summary.packages_scanned).toBe(57);
+    expect(job.report.summary.packages_scanned).toBe(58);
   });
 });
