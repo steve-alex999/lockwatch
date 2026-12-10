@@ -372,5 +372,5 @@ expression: report
     "packages_total": 17
   },
   "tool": "lockwatch",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
