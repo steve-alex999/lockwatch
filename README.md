@@ -253,15 +253,15 @@ Measured, not claimed: every number below comes from a script in
 medium or above (score 30 or more).
 
 <p align="center">
-  <img src="docs/img/results.svg" alt="Bar chart. Packages published to deliver malware, 2,000 samples: 46.1 percent flagged in v0.1.0, 58.6 percent with the LW004 change. Malicious versions of real packages, 600 samples: 84.0 percent, then 84.8 percent. The same kind of package added to the dataset after October 9, 1,088 samples never used to design the rules: 18.1 percent with both versions. False alarms: 2 of the 500 most downloaded npm packages (0.4 percent) with both versions." width="880">
+  <img src="docs/img/results.svg" alt="Bar chart with three versions: v0.1.0, with the LW004 change, and with LW013. Packages published to deliver malware, 2,000 samples from October: 46.1, 58.6 and 61.4 percent flagged. Malicious versions of real packages, 600 samples: 84.0, 84.8 and 84.8 percent. The same kind of package added to the dataset after October 9, 1,088 samples never used to design the rules: 18.1, 18.1 and 18.3 percent. False alarms: 2 of the 500 most downloaded npm packages (0.4 percent) with every version." width="880">
 </p>
 
-| | v0.1.0 (Oct 2026) | With the LW004 change (Dec 2026) |
-|---|---:|---:|
-| Packages published to deliver malware (2,000, Oct sample) | 922 flagged (46.1%) | **1,173 flagged (58.6%)** |
-| Malicious versions of real packages (600, Oct sample) | 504 flagged (84.0%) | **509 flagged (84.8%)** |
-| Published to deliver malware, **added after Oct 9** (1,088, never seen) | 197 flagged (18.1%) | 197 flagged (18.1%) |
-| False alarms on the 500 most downloaded packages | 2 (0.4%) | 2 (0.4%) |
+| | v0.1.0 (Oct 2026) | + LW004 change (Dec 9) | + LW013 (Dec 10) |
+|---|---:|---:|---:|
+| Packages published to deliver malware (2,000, Oct sample) | 922 (46.1%) | 1,173 (58.6%) | **1,227 (61.4%)** |
+| Malicious versions of real packages (600, Oct sample) | 504 (84.0%) | 509 (84.8%) | **509 (84.8%)** |
+| Published to deliver malware, **added after Oct 9** (1,088, never seen) | 197 (18.1%) | 197 (18.1%) | **199 (18.3%)** |
+| False alarms on the 500 most downloaded packages | 2 (0.4%) | 2 (0.4%) | **2 (0.4%)** |
 
 **Where the gains came from.** A [miss analysis](eval/results/malware/misses.md)
 of the 1,078 packages published to deliver malware that v0.1.0 missed found
@@ -293,8 +293,25 @@ in install-time code. Instead:
 So the in-sample gain was real for the kind of malware it targeted but did not
 carry over to this batch, which is dominated by a few campaigns with a
 different shape (the 6 largest npm scopes are 498 of the 891 misses; these are not
-independent samples). The next rule work is code reachable from `bin` and from
-`main`, not more install-script patterns.
+independent samples).
+
+**Second try: LW013, code that runs on import or as a command.** Designed
+from the October sample's 278 "runs on import" misses (only the choice to
+include `bin` came from the unseen batch), then frozen and tested once on the
+unseen batch. It looks for a file reached from `main`, `exports` or `bin` that
+uses the network and names a request-bin host, or a bare public IP address
+plus secrets or host details. On the October sample it flags 54 more packages
+(none lost); on the unseen batch only 2 more; on the top 500 it fires on
+nothing ([results](eval/results/malware/lw013/)). The unseen batch's largest
+campaign (`@pilllesss`, 170 packages) is a credential and wallet stealer
+that runs from `bin`, but in 111 of its packages the data goes to a domain
+name, not an IP address, and a static rule cannot tell an attacker's domain
+from a legitimate one. The second largest (`@hd-team`, 134) shows no
+capability a regular expression can find.
+
+What this shows: rules written from one batch of npm malware gain a lot on
+that batch and little on the next, because campaigns change shape. The
+honest number for new malware is the unseen one.
 
 <details>
 <summary><b>Real malicious samples</b> (DataDog dataset, 2,600 packages; v0.1.0 detail)</summary>
