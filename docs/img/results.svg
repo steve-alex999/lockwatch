@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="366" viewBox="0 0 880 366" role="img" aria-labelledby="t d">
+  <title id="t">Share of real malware lockwatch flags</title>
+  <desc id="d">Packages published to deliver malware, 2,000 samples from the October dataset: 46.1 percent flagged in v0.1.0, 58.6 percent with the LW004 change. Malicious versions of real packages, 600 samples: 84.0 percent in v0.1.0, 84.8 percent with the LW004 change. Packages published to deliver malware that were added to the dataset after October 9, 1,088 samples never used to design the rules: 18.1 percent flagged by both versions. False alarms: 2 of the 500 most downloaded npm packages, 0.4 percent, in both versions.</desc>
+  <style>
+    .t1 { fill: #1f2328; } .t2 { fill: #59636e; }
+    .old { fill: #b6bec8; } .new { fill: #257de0; }
+    .grid { stroke: #d8dee4; } .base { stroke: #8c959f; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; }
+    @media (prefers-color-scheme: dark) {
+      .t1 { fill: #e6edf3; } .t2 { fill: #9198a1; }
+      .old { fill: #545d68; } .new { fill: #338ced; }
+      .grid { stroke: #2a3038; } .base { stroke: #656c76; }
+      .card { fill: #161b22; stroke: #3d444d; }
+    }
+  </style>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="24" y="22" font-size="15" font-weight="700" class="t1">Real malware flagged (higher is better)</text>
+    <rect x="24" y="35" width="12" height="12" rx="3" class="old"/>
+    <text x="42" y="45.5" font-size="12.5" class="t2">v0.1.0 (Oct 2026)</text>
+    <rect x="162" y="35" width="12" height="12" rx="3" class="new"/>
+    <text x="180" y="45.5" font-size="12.5" class="t2">with the LW004 change (Dec 2026)</text>
+    <text x="24.0" y="307" text-anchor="middle" font-size="11.5" class="t2">0%</text>
+    <text x="144.0" y="307" text-anchor="middle" font-size="11.5" class="t2">25%</text>
+    <text x="264.0" y="307" text-anchor="middle" font-size="11.5" class="t2">50%</text>
+    <text x="384.0" y="307" text-anchor="middle" font-size="11.5" class="t2">75%</text>
+    <text x="504.0" y="307" text-anchor="middle" font-size="11.5" class="t2">100%</text>
+    <line x1="24.0" y1="83" x2="24.0" y2="135" stroke-width="1" class="base"/>
+    <line x1="144.0" y1="83" x2="144.0" y2="135" stroke-width="1" class="grid"/>
+    <line x1="264.0" y1="83" x2="264.0" y2="135" stroke-width="1" class="grid"/>
+    <line x1="384.0" y1="83" x2="384.0" y2="135" stroke-width="1" class="grid"/>
+    <line x1="504.0" y1="83" x2="504.0" y2="135" stroke-width="1" class="grid"/>
+    <line x1="24.0" y1="159" x2="24.0" y2="211" stroke-width="1" class="base"/>
+    <line x1="144.0" y1="159" x2="144.0" y2="211" stroke-width="1" class="grid"/>
+    <line x1="264.0" y1="159" x2="264.0" y2="211" stroke-width="1" class="grid"/>
+    <line x1="384.0" y1="159" x2="384.0" y2="211" stroke-width="1" class="grid"/>
+    <line x1="504.0" y1="159" x2="504.0" y2="211" stroke-width="1" class="grid"/>
+    <text x="24" y="78" font-size="13.5" font-weight="600" class="t1">Packages published to deliver malware <tspan font-weight="400" class="t2">· 2,000 samples</tspan></text>
+    <rect x="24" y="87" width="221.3" height="20" rx="4" class="old"/>
+    <text x="253.3" y="102" font-size="13" font-weight="400" class="t1">46.1%</text>
+    <rect x="24" y="111" width="281.3" height="20" rx="4" class="new"/>
+    <text x="313.3" y="126" font-size="13" font-weight="700" class="t1">58.6%</text>
+    <text x="24" y="154" font-size="13.5" font-weight="600" class="t1">Malicious versions of real packages <tspan font-weight="400" class="t2">· 600 samples</tspan></text>
+    <rect x="24" y="163" width="403.2" height="20" rx="4" class="old"/>
+    <text x="435.2" y="178" font-size="13" font-weight="400" class="t1">84.0%</text>
+    <rect x="24" y="187" width="407.0" height="20" rx="4" class="new"/>
+    <text x="439.0" y="202" font-size="13" font-weight="700" class="t1">84.8%</text>
+    <line x1="24.0" y1="235" x2="24.0" y2="287" stroke-width="1" class="base"/>
+    <line x1="144.0" y1="235" x2="144.0" y2="287" stroke-width="1" class="grid"/>
+    <line x1="264.0" y1="235" x2="264.0" y2="287" stroke-width="1" class="grid"/>
+    <line x1="384.0" y1="235" x2="384.0" y2="287" stroke-width="1" class="grid"/>
+    <line x1="504.0" y1="235" x2="504.0" y2="287" stroke-width="1" class="grid"/>
+    <text x="24" y="230" font-size="13.5" font-weight="600" class="t1">Same kind, added after Oct 9 (never seen) <tspan font-weight="400" class="t2">· 1,088 samples</tspan></text>
+    <rect x="24" y="239" width="86.9" height="20" rx="4" class="old"/>
+    <text x="118.9" y="254" font-size="13" font-weight="400" class="t1">18.1%</text>
+    <rect x="24" y="263" width="86.9" height="20" rx="4" class="new"/>
+    <text x="118.9" y="278" font-size="13" font-weight="700" class="t1">18.1%</text>
+    <rect x="604" y="64" width="256" height="150" rx="14" class="card" stroke-width="1.2"/>
+    <text x="624" y="92" font-size="13" font-weight="600" class="t2">False alarms (lower is better)</text>
+    <text x="624" y="140" font-size="40" font-weight="700" class="t1">2<tspan dx="6" font-size="20" font-weight="600" class="t2">of 500</tspan></text>
+    <text x="624" y="166" font-size="13" class="t1">most downloaded npm packages</text>
+    <text x="624" y="186" font-size="12.5" class="t2">0.4%: esbuild and pnpm, both versions</text>
+    <text x="24" y="338" font-size="12" class="t2">Top two groups: the October sample of DataDog's malicious-package dataset, which the LW004 change was designed from.</text>
+    <text x="24" y="356" font-size="12" class="t2">Bottom group: every npm sample added to the dataset from Oct 9 to Dec 9, 2026, not used to design any rule.</text>
+  </g>
+</svg>

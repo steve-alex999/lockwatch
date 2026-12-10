@@ -14,7 +14,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=${EVAL_WORK:-$ROOT/eval/work}
 RESULTS=${EVAL_RESULTS:-$ROOT/eval/results}
 LIMIT=${EVAL_LIMIT:-500}
-BIN=$ROOT/target/release/lockwatch
+# LOCKWATCH_BIN: use this binary instead of building target/release/lockwatch.
+BIN=${LOCKWATCH_BIN:-$ROOT/target/release/lockwatch}
 FIXTURE_NOW=2026-10-20T00:00:00Z
 # Time-based rules (LW009) for real packages are evaluated as of the start
 # of the run, which is recorded in the summary.
@@ -22,8 +23,10 @@ EVAL_NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 ms() { date +%s%3N; }
 
-echo "== building lockwatch (release)"
-cargo build --release -q -p lockwatch-cli --manifest-path "$ROOT/Cargo.toml"
+if [[ -z "${LOCKWATCH_BIN:-}" ]]; then
+  echo "== building lockwatch (release)"
+  cargo build --release -q -p lockwatch-cli --manifest-path "$ROOT/Cargo.toml"
+fi
 
 rm -rf "$WORK"
 mkdir -p "$WORK"/{synthetic,top500-cold,top500-warm,bench} "$RESULTS"
@@ -71,7 +74,7 @@ echo "== 4. machine"
   echo "cpu: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | xargs) ($(nproc) logical CPUs)"
   echo "memory: $(free -g | awk '/Mem:/ {print $2}') GB"
   echo "os: $(uname -sr)"
-  echo "rustc: $(rustc --version)"
+  echo "rustc: $(rustc --version 2>/dev/null || echo "n/a (prebuilt binary)")"
   echo "lockwatch: $("$BIN" --version)"
 } > "$WORK/machine.txt"
 cat "$WORK/machine.txt"

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="282" viewBox="0 0 880 282" role="img" aria-labelledby="t d">
+  <title id="t">What lockwatch stops</title>
+  <desc id="d">Without lockwatch: npm install runs a postinstall script automatically, which reads your secrets and sends them out. With lockwatch: lockwatch scans the lockfile, downloads and verifies every tarball, reads the code without running it, and flags the risk with file, line and evidence.</desc>
+  <style>
+    .box { fill: #f6f8fa; stroke: #d0d7de; }
+    .bad { fill: #fdecec; stroke: #ec4647; }
+    .good { fill: #e8f5ea; stroke: #008a17; }
+    .t1 { fill: #1f2328; }
+    .t2 { fill: #59636e; }
+    .arrow { stroke: #8c959f; }
+    .head { fill: #8c959f; }
+    .icon-bad { fill: #dc3c3d; }
+    .icon-good { fill: #008a17; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #161b22; stroke: #3d444d; }
+      .bad { fill: #3a1517; stroke: #eb6263; }
+      .good { fill: #0f2e17; stroke: #0aac23; }
+      .t1 { fill: #e6edf3; }
+      .t2 { fill: #9198a1; }
+      .arrow { stroke: #656c76; }
+      .head { fill: #656c76; }
+      .icon-good { fill: #0aac23; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" class="head"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <circle cx="27" cy="23" r="9" class="icon-bad"/><path d="M23.5 19.5 L30.5 26.5 M30.5 19.5 L23.5 26.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="44" y="28" font-size="15" font-weight="700" class="t1">Without lockwatch</text>
+    <circle cx="27" cy="165" r="9" class="icon-good"/><path d="M23 165 L26 168 L31.5 162" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="44" y="170" font-size="15" font-weight="700" class="t1">With lockwatch</text>
+    <rect x="18" y="44" width="190" height="76" rx="12" class="box" stroke-width="1.5"/>
+    <text x="113.0" y="77" text-anchor="middle" font-size="15.5" font-weight="650" class="t1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">npm install</text>
+    <text x="113.0" y="99" text-anchor="middle" font-size="12.5" class="t2">you add a dependency</text>
+    <line x1="213" y1="82.0" x2="236" y2="82.0" stroke-width="2" class="arrow" marker-end="url(#a)"/>
+    <rect x="241" y="44" width="190" height="76" rx="12" class="box" stroke-width="1.5"/>
+    <text x="336.0" y="77" text-anchor="middle" font-size="15.5" font-weight="650" class="t1">postinstall runs</text>
+    <text x="336.0" y="99" text-anchor="middle" font-size="12.5" class="t2">automatically, as you</text>
+    <line x1="436" y1="82.0" x2="459" y2="82.0" stroke-width="2" class="arrow" marker-end="url(#a)"/>
+    <rect x="464" y="44" width="190" height="76" rx="12" class="box" stroke-width="1.5"/>
+    <text x="559.0" y="77" text-anchor="middle" font-size="15.5" font-weight="650" class="t1">reads your secrets</text>
+    <text x="559.0" y="99" text-anchor="middle" font-size="12.5" class="t2">~/.npmrc, tokens, SSH keys</text>
+    <line x1="659" y1="82.0" x2="682" y2="82.0" stroke-width="2" class="arrow" marker-end="url(#a)"/>
+    <rect x="687" y="44" width="190" height="76" rx="12" class="bad" stroke-width="1.5"/>
+    <text x="782.0" y="77" text-anchor="middle" font-size="15.5" font-weight="650" class="t1">sends them out</text>
+    <text x="782.0" y="99" text-anchor="middle" font-size="12.5" class="t2">curl, https, DNS lookups</text>
+    <rect x="18" y="186" width="190" height="76" rx="12" class="box" stroke-width="1.5"/>
+    <text x="113.0" y="219" text-anchor="middle" font-size="15.5" font-weight="650" class="t1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">lockwatch scan</text>
+    <text x="113.0" y="241" text-anchor="middle" font-size="12.5" class="t2">package-lock.json</text>
+    <line x1="213" y1="224.0" x2="236" y2="224.0" stroke-width="2" class="arrow" marker-end="url(#a)"/>
+    <rect x="241" y="186" width="190" height="76" rx="12" class="box" stroke-width="1.5"/>
+    <text x="336.0" y="219" text-anchor="middle" font-size="15.5" font-weight="650" class="t1">downloads + verifies</text>
+    <text x="336.0" y="241" text-anchor="middle" font-size="12.5" class="t2">every tarball's hash</text>
+    <line x1="436" y1="224.0" x2="459" y2="224.0" stroke-width="2" class="arrow" marker-end="url(#a)"/>
+    <rect x="464" y="186" width="190" height="76" rx="12" class="box" stroke-width="1.5"/>
+    <text x="559.0" y="219" text-anchor="middle" font-size="15.5" font-weight="650" class="t1">reads the code</text>
+    <text x="559.0" y="241" text-anchor="middle" font-size="12.5" class="t2">never runs any of it</text>
+    <line x1="659" y1="224.0" x2="682" y2="224.0" stroke-width="2" class="arrow" marker-end="url(#a)"/>
+    <rect x="687" y="186" width="190" height="76" rx="12" class="good" stroke-width="1.5"/>
+    <text x="782.0" y="219" text-anchor="middle" font-size="15.5" font-weight="650" class="t1">flags the risk</text>
+    <text x="782.0" y="241" text-anchor="middle" font-size="12.5" class="t2">with file, line, evidence</text>
+  </g>
+</svg>
