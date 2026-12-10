@@ -1,6 +1,6 @@
 {
   "name": "lockwatch-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "HTTP API for lockwatch: upload a package-lock.json, get a supply-chain risk report",
   "license": "MIT",
   "private": true,
