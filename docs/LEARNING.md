@@ -310,7 +310,7 @@ constant and can live in a `static` slice.
 **Where:** `Rule::finding` in `src/rules/mod.rs` builds a `Finding` with the
 rule's ID and default severity and truncates the evidence to 200 characters.
 
-**Why:** the 200-character limit is enforced in one place for all 12 rules.
+**Why:** the 200-character limit is enforced in one place for all 13 rules.
 
 ## `include_str!`, `env!` and `concat!`
 

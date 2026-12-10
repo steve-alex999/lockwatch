@@ -84,6 +84,45 @@ impl Manifest {
             .collect()
     }
 
+    /// The files Node runs when the package is used, not installed:
+    /// `(kind, path)` with kind `"import"` for `main` and every path in
+    /// `exports`, `"command"` for every `bin` entry. Paths are as written
+    /// (`./lib/index`), not resolved. With neither `main` nor `exports`,
+    /// Node loads `index.js`. Wildcard export patterns are skipped.
+    pub fn entry_points(&self) -> Vec<(&'static str, String)> {
+        let mut out = Vec::new();
+        let main = self.raw.get("main").and_then(Value::as_str);
+        let exports = self.raw.get("exports");
+        if let Some(main) = main {
+            out.push(("import", main.to_string()));
+        }
+        if let Some(exports) = exports {
+            let mut paths = Vec::new();
+            collect_strings(exports, &mut paths, 0);
+            out.extend(
+                paths
+                    .into_iter()
+                    .filter(|p| p.starts_with("./") && !p.contains('*'))
+                    .map(|p| ("import", p)),
+            );
+        }
+        if main.is_none() && exports.is_none() {
+            out.push(("import", "index.js".to_string()));
+        }
+        match self.raw.get("bin") {
+            Some(Value::String(path)) => out.push(("command", path.clone())),
+            Some(Value::Object(map)) => out.extend(
+                map.values()
+                    .filter_map(Value::as_str)
+                    .map(|p| ("command", p.to_string())),
+            ),
+            _ => {}
+        }
+        out.sort();
+        out.dedup();
+        out
+    }
+
     fn has_dependency(&self, name: &str) -> bool {
         ["dependencies", "optionalDependencies"]
             .iter()
@@ -115,6 +154,24 @@ impl Manifest {
                     .iter()
                     .any(|tool| cmd.contains(tool))
             })
+    }
+}
+
+/// Every string inside a JSON value (conditional `exports` maps nest), at
+/// most 8 levels deep and 200 strings.
+fn collect_strings(value: &Value, out: &mut Vec<String>, depth: u8) {
+    if depth > 8 || out.len() >= 200 {
+        return;
+    }
+    match value {
+        Value::String(s) => out.push(s.clone()),
+        Value::Array(items) => items
+            .iter()
+            .for_each(|v| collect_strings(v, out, depth + 1)),
+        Value::Object(map) => map
+            .values()
+            .for_each(|v| collect_strings(v, out, depth + 1)),
+        _ => {}
     }
 }
 
@@ -154,6 +211,35 @@ mod tests {
             !Manifest::from_value(json!({"name": "x", "gypfile": false})).declares_native_build()
         );
         assert!(Manifest::parse(b"[1,2]").is_none());
+    }
+
+    #[test]
+    fn entry_points_from_main_exports_and_bin() {
+        let m = Manifest::from_value(json!({
+            "main": "lib/index.js",
+            "exports": {".": {"require": "./lib/index.js", "import": "./esm/index.mjs"},
+                        "./utils/*": "./lib/utils/*.js", "./package.json": "./package.json"},
+            "bin": {"tool": "./bin/tool", "other": 3}
+        }));
+        assert_eq!(
+            m.entry_points(),
+            [
+                ("command", "./bin/tool".to_string()),
+                ("import", "./esm/index.mjs".to_string()),
+                ("import", "./lib/index.js".to_string()),
+                ("import", "./package.json".to_string()),
+                ("import", "lib/index.js".to_string()),
+            ]
+        );
+        // Neither main nor exports: Node loads index.js. A string bin.
+        let m = Manifest::from_value(json!({"bin": "cli.js"}));
+        assert_eq!(
+            m.entry_points(),
+            [
+                ("command", "cli.js".to_string()),
+                ("import", "index.js".to_string())
+            ]
+        );
     }
 
     #[test]

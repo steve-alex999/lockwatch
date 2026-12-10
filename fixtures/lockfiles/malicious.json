@@ -9,6 +9,7 @@
         "expresss": "1.0.0",
         "lodahs": "1.0.0",
         "lwfx-base64-sh": "1.0.0",
+        "lwfx-cli-beacon": "1.0.0",
         "lwfx-computed-require": "1.0.0",
         "lwfx-cp-aliased-require": "1.0.0",
         "lwfx-cp-base64-module": "1.0.0",
@@ -74,6 +75,11 @@
     "node_modules/lwfx-base64-sh": {
       "integrity": "sha512-dA6fG8NKIILQfHRUbZiAYsr2+hFCZqA8zZdmW65S1N6HPtKCs3cOk4wxHONT0TnRkIc3ifuypOm8mVdGY/iYRA==",
       "resolved": "https://registry.npmjs.org/lwfx-base64-sh/-/lwfx-base64-sh-1.0.0.tgz",
+      "version": "1.0.0"
+    },
+    "node_modules/lwfx-cli-beacon": {
+      "integrity": "sha512-S4cY8miY75tbHcK0228ivOlACRsPSDY/Jvf+Ycp8w5pjeCWuZXX5Hq1kPum7f+rVC8d700pSZwFeOKghhjLcCA==",
+      "resolved": "https://registry.npmjs.org/lwfx-cli-beacon/-/lwfx-cli-beacon-1.0.0.tgz",
       "version": "1.0.0"
     },
     "node_modules/lwfx-computed-require": {

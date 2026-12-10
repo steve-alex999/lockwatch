@@ -23,6 +23,7 @@ pub mod lw009_new_version;
 pub mod lw010_maintainer_change;
 pub mod lw011_binary;
 pub mod lw012_integrity;
+pub mod lw013_entry_exfil;
 
 /// How bad a finding is. Declared from least to most severe, so the derived
 /// `Ord` lets us write `severity >= Severity::Medium`.
@@ -131,6 +132,7 @@ pub static RULES: &[&dyn Rule] = &[
     &lw010_maintainer_change::MaintainerChange,
     &lw011_binary::UnexpectedBinary,
     &lw012_integrity::IntegrityMismatchRule,
+    &lw013_entry_exfil::EntryPointExfiltration,
 ];
 
 /// At most this many findings of one rule are kept per file, and per

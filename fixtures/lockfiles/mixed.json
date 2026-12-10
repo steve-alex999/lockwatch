@@ -14,6 +14,7 @@
         "lwfx-ok-env-config": "1.0.0",
         "lwfx-ok-http-client": "1.0.0",
         "lwfx-ok-node-gyp": "1.0.0",
+        "lwfx-runtime-aws-reader": "1.0.0",
         "lwfx-steal-env-token": "1.0.0",
         "lwfx-tampered": "1.0.0"
       },
@@ -80,6 +81,11 @@
     "node_modules/lwfx-ok-node-gyp": {
       "integrity": "sha512-SbaCEja8h3KJnvAi3O+qTI5sY1ON6WyEDMnsDm5lH5irtK9seFrr3F7mHKiBd29WK3agXeYMnIf0ZYRnGpg9ZA==",
       "resolved": "https://registry.npmjs.org/lwfx-ok-node-gyp/-/lwfx-ok-node-gyp-1.0.0.tgz",
+      "version": "1.0.0"
+    },
+    "node_modules/lwfx-runtime-aws-reader": {
+      "integrity": "sha512-eutMbyJzdap/4QEei1iWGwiujVtoBA1WrQfy2fpOWmZRQsCVcMqyY01f+WTZB8XeVnF7rY7oDCQM4UXpdxzIeQ==",
+      "resolved": "https://registry.npmjs.org/lwfx-runtime-aws-reader/-/lwfx-runtime-aws-reader-1.0.0.tgz",
       "version": "1.0.0"
     },
     "node_modules/lwfx-steal-env-token": {

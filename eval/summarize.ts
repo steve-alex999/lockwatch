@@ -31,7 +31,7 @@ type Report = {
 
 const [work, results, root] = process.argv.slice(2) as [string, string, string];
 const RULES = Array.from(
-  { length: 12 },
+  { length: 13 },
   (_, i) => `LW${String(i + 1).padStart(3, "0")}`,
 );
 const FLAGGED = new Set(["medium", "high", "critical"]);
