@@ -251,18 +251,15 @@ Measured, not claimed: every number below comes from a script in
 medium or above (score 30 or more).
 
 <p align="center">
-  <img src="docs/img/results.svg" alt="Bar chart. Packages published to deliver malware, 2,000 samples: 46.1 percent flagged in v0.1.0, 58.6 percent with the LW004 change. Malicious versions of real packages, 600 samples: 84.0 percent, then 84.8 percent. False alarms: 2 of the 500 most downloaded npm packages (0.4 percent) in v0.1.0." width="880">
+  <img src="docs/img/results.svg" alt="Bar chart. Packages published to deliver malware, 2,000 samples: 46.1 percent flagged in v0.1.0, 58.6 percent with the LW004 change. Malicious versions of real packages, 600 samples: 84.0 percent, then 84.8 percent. The same kind of package added to the dataset after October 9, 1,088 samples never used to design the rules: 18.1 percent with both versions. False alarms: 2 of the 500 most downloaded npm packages (0.4 percent) with both versions." width="880">
 </p>
 
 | | v0.1.0 (Oct 2026) | With the LW004 change (Dec 2026) |
 |---|---:|---:|
-| Packages published to deliver malware (2,000) | 922 flagged (46.1%) | **1,173 flagged (58.6%)** |
-| Malicious versions of real packages (600) | 504 flagged (84.0%) | **509 flagged (84.8%)** |
-| False alarms on the 500 most downloaded packages | 2 (0.4%) | not rerun yet* |
-
-\* None of the 500 runs a network tool in an install hook (checked against
-the registry on Dec 9, 2026), so the new check cannot fire on them. The full
-rerun comes with the next test.
+| Packages published to deliver malware (2,000, Oct sample) | 922 flagged (46.1%) | **1,173 flagged (58.6%)** |
+| Malicious versions of real packages (600, Oct sample) | 504 flagged (84.0%) | **509 flagged (84.8%)** |
+| Published to deliver malware, **added after Oct 9** (1,088, never seen) | 197 flagged (18.1%) | 197 flagged (18.1%) |
+| False alarms on the 500 most downloaded packages | 2 (0.4%) | 2 (0.4%) |
 
 **Where the gains came from.** A [miss analysis](eval/results/malware/misses.md)
 of the 1,078 packages published to deliver malware that v0.1.0 missed found
@@ -270,12 +267,32 @@ the largest fixable group: 257 whose install script calls `curl`, `wget`,
 `nslookup` or `ping` (a common way to send the machine's details out) without
 running downloaded code, which no rule looked for.
 LW004 now does, and 243 of those 257 are flagged
-([results](eval/results/malware/lw004/)). The largest remaining gap is code
-that runs when a package is imported rather than installed (278 misses).
+([results](eval/results/malware/lw004/)). The same two popular packages are
+the only false alarms before and after ([results](eval/results/lw004-top500/summary.md)).
 
-The LW004 change was designed from this sample, so its gain is measured on
-the same packages it was tuned on. A test on samples the rule has never seen
-is next.
+**The test it had not seen: no gain, and a lower baseline.** The LW004 change
+was designed from the October sample, so it was then tested on every npm
+sample DataDog added from Oct 9 to Dec 9, 2026 (1,093 packages; the 5
+compromised versions of real packages among them were all flagged). Both
+versions flag exactly the same 197 of the 1,088 packages published to deliver
+malware ([results](eval/results/malware/unseen/)). The
+[miss analysis of that batch](eval/results/malware/unseen/lw004/misses.md)
+shows why: the malware moved away from install scripts. Only 12% of the missed
+packages have one (37% in October), and only 3 misses have a strong capability
+in install-time code. Instead:
+
+- 240 run their payload as a CLI command (`bin`), which lockwatch does not
+  weigh as install-time code; one campaign (`@pilllesss`, 170 packages) is all
+  of this kind.
+- 140 run it on import, the gap already found in October.
+- 252 show nothing a regular expression finds (one campaign, `@hd-team`, is
+  134 of them), and 99 contain no code at all.
+
+So the in-sample gain was real for the kind of malware it targeted but did not
+carry over to this batch, which is dominated by a few campaigns with a
+different shape (the 6 largest npm scopes are 498 of the 891 misses; these are not
+independent samples). The next rule work is code reachable from `bin` and from
+`main`, not more install-script patterns.
 
 <details>
 <summary><b>Real malicious samples</b> (DataDog dataset, 2,600 packages; v0.1.0 detail)</summary>
