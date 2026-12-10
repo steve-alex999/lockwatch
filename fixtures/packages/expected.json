@@ -1,14 +1,14 @@
 {
   "comment": "Ground truth for the synthetic fixtures. 'malicious' lists the rules each fixture is designed to trigger (a missed rule is a false negative). 'benign' lists the rules that may fire on that fixture without being a false positive (an install-script fixture really has an install script); any other rule firing on a benign fixture counts as a false positive. Several benign fixtures model known false-positive classes on purpose (see their package.json descriptions).",
   "malicious": {
-    "lwfx-curl-pipe-sh": ["LW001", "LW002"],
-    "lwfx-wget-chmod-run": ["LW001", "LW002"],
+    "lwfx-curl-pipe-sh": ["LW001", "LW002", "LW004"],
+    "lwfx-wget-chmod-run": ["LW001", "LW002", "LW004"],
     "lwfx-node-e-https": ["LW001", "LW002", "LW004"],
     "lwfx-powershell-enc": ["LW001", "LW002"],
     "lwfx-iwr-iex": ["LW001", "LW002"],
     "lwfx-base64-sh": ["LW001", "LW002"],
-    "lwfx-shell-file-dropper": ["LW001", "LW002"],
-    "lwfx-npm-run-indirect": ["LW001", "LW002"],
+    "lwfx-shell-file-dropper": ["LW001", "LW002", "LW004"],
+    "lwfx-npm-run-indirect": ["LW001", "LW002", "LW004"],
     "lwfx-cp-exec": ["LW001", "LW003"],
     "lwfx-cp-aliased-require": ["LW001", "LW003"],
     "lwfx-cp-destructured": ["LW001", "LW003"],
