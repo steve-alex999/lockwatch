@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="204" viewBox="0 0 880 204" role="img" aria-labelledby="t d">
+  <title id="t">How the risk score works</title>
+  <desc id="d">Risk score from 0 to 100 in five levels: none 0 to 9, low 10 to 29, medium 30 to 59, high 60 to 79, critical 80 to 100. A package counts as flagged from 30. Each rule adds its worst finding once: critical 60, high 30, medium 12, low 3; plus 15 when network and secret access share a file; capped at 100.</desc>
+  <style>
+    .t1 { fill: #1f2328; } .t2 { fill: #59636e; }
+    .b0 { fill: #d0d7de; } .b1 { fill: #f9d3b4; } .b2 { fill: #f4a26b; } .b3 { fill: #e76624; } .b4 { fill: #c23a2b; }
+    .mark { stroke: #1f2328; } .markfill { fill: #1f2328; }
+    .chip { fill: #f6f8fa; stroke: #d0d7de; }
+    @media (prefers-color-scheme: dark) {
+      .t1 { fill: #e6edf3; } .t2 { fill: #9198a1; }
+      .b0 { fill: #3d444d; } .b1 { fill: #6e4a31; } .b2 { fill: #a65a26; } .b3 { fill: #d9682a; } .b4 { fill: #eb6263; }
+      .mark { stroke: #e6edf3; } .markfill { fill: #e6edf3; }
+      .chip { fill: #161b22; stroke: #3d444d; }
+    }
+  </style>
+  <defs><clipPath id="c"><rect x="40" y="44" width="800" height="26" rx="13"/></clipPath></defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <g clip-path="url(#c)">
+      <rect x="40" y="44" width="78" height="26" class="b0"/>
+      <rect x="120" y="44" width="158" height="26" class="b1"/>
+      <rect x="280" y="44" width="238" height="26" class="b2"/>
+      <rect x="520" y="44" width="158" height="26" class="b3"/>
+      <rect x="680" y="44" width="160" height="26" class="b4"/>
+    </g>
+    <text x="80.0" y="94" text-anchor="middle" font-size="14" font-weight="700" class="t1">none</text>
+    <text x="80.0" y="112" text-anchor="middle" font-size="12.5" class="t2">0–9</text>
+    <text x="200.0" y="94" text-anchor="middle" font-size="14" font-weight="700" class="t1">low</text>
+    <text x="200.0" y="112" text-anchor="middle" font-size="12.5" class="t2">10–29</text>
+    <text x="400.0" y="94" text-anchor="middle" font-size="14" font-weight="700" class="t1">medium</text>
+    <text x="400.0" y="112" text-anchor="middle" font-size="12.5" class="t2">30–59</text>
+    <text x="600.0" y="94" text-anchor="middle" font-size="14" font-weight="700" class="t1">high</text>
+    <text x="600.0" y="112" text-anchor="middle" font-size="12.5" class="t2">60–79</text>
+    <text x="760.0" y="94" text-anchor="middle" font-size="14" font-weight="700" class="t1">critical</text>
+    <text x="760.0" y="112" text-anchor="middle" font-size="12.5" class="t2">80–100</text>
+    <line x1="279" y1="24" x2="279" y2="76" stroke-width="2" stroke-dasharray="4 3" class="mark"/>
+    <path d="M274 24 L284 24 L279 31 Z" class="markfill"/>
+    <text x="289" y="30" font-size="13.5" font-weight="700" class="t1">flagged from here</text>
+    <text x="40" y="150" font-size="13.5" class="t1">How a score adds up: each rule counts once, at its worst finding.</text>
+    <rect x="40" y="163" width="102" height="28" rx="14" class="chip" stroke-width="1.2"/>
+    <text x="52" y="182" font-size="13" class="t1"><tspan font-weight="700">+60</tspan> critical</text>
+    <rect x="150" y="163" width="76" height="28" rx="14" class="chip" stroke-width="1.2"/>
+    <text x="162" y="182" font-size="13" class="t1"><tspan font-weight="700">+30</tspan> high</text>
+    <rect x="234" y="163" width="89" height="28" rx="14" class="chip" stroke-width="1.2"/>
+    <text x="246" y="182" font-size="13" class="t1"><tspan font-weight="700">+12</tspan> medium</text>
+    <rect x="331" y="163" width="61" height="28" rx="14" class="chip" stroke-width="1.2"/>
+    <text x="343" y="182" font-size="13" class="t1"><tspan font-weight="700">+3</tspan> low</text>
+    <rect x="400" y="163" width="240" height="28" rx="14" class="chip" stroke-width="1.2"/>
+    <text x="412" y="182" font-size="13" class="t1"><tspan font-weight="700">+15</tspan> network + secrets in one file</text>
+    <text x="654" y="182" font-size="12.5" class="t2">Capped at 100.</text>
+  </g>
+</svg>
