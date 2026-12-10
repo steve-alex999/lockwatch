@@ -1,6 +1,6 @@
 # Detection rules
 
-lockwatch v1 has twelve static rules. Each finding has a rule ID, a severity
+lockwatch has thirteen static rules. Each finding has a rule ID, a severity
 (`critical`, `high`, `medium`, `low`, `info`), the package and version, the
 file and line when there is one, an evidence snippet of at most 200
 characters, and a one-sentence explanation. `lockwatch rules` lists them.
@@ -9,6 +9,9 @@ characters, and a one-sentence explanation. `lockwatch rules` lists them.
 `install`, `postinstall` or `prepare` scripts in `package.json` (including
 files reached through `npm run <name>`, one level), the local files those
 files `require` or `import` (one level deep), and inline `node -e` code.
+"Import or command code" (LW013 only) means the files `main`, `exports` and
+`bin` point to, and the local files those require, three levels deep, minus
+install-time code.
 
 The "known false positives" come from scanning the 500 most downloaded npm
 packages (`eval/results/summary.md`, run of 2026-10-11). Counts are numbers
@@ -262,6 +265,39 @@ trigger it.
 
 **Example:** `lwfx-tampered`: every fixture lockfile carries a wrong hash for
 it.
+
+## LW013 Import or command code sends data out (`high`, `medium`)
+
+**Detects:** a file of import or command code (see above) that uses the
+network (`http`, `https`, `net`, `dns`, a common HTTP client, or `fetch`) and
+also contains either:
+
+- a request-bin or out-of-band testing host (`oastify.com`, `interact.sh`,
+  `webhook.site`, `pipedream.net`, `ngrok.io`, ...): `high`;
+- a public IPv4 address together with something worth stealing: a
+  secret-looking environment variable, the whole environment, a credential
+  file path, or `os.hostname()`, `os.userInfo()` or `os.networkInterfaces()`:
+  `high`;
+- a public IPv4 address alone: `medium`.
+
+Private, loopback, link-local, multicast and carrier-NAT addresses and the
+well-known public DNS resolvers (`8.8.8.8`, `1.1.1.1`, ...) do not count.
+`bin` files without a `.js` extension are analysed too.
+
+**Why it matters:** the install-time rules only see code that runs during
+`npm install`. Much real malware runs later instead, when the package is
+imported or its command is used. In the real-malware evaluation that was the
+largest group of misses (`eval/results/malware/misses.md`). Using the network
+on import is normal, so this rule needs the combination: a library has no
+reason to send the machine's name or a token to a bare IP address.
+
+**Known false positives:** none in the top 500 (run of 2026-12-10). A client
+for a service reached by IP address that also reads an API key from the
+environment would trigger it.
+
+**Example:** `lwfx-cli-beacon`: its command sends `os.hostname()` and the
+user name to `203.0.113.41`; `lwfx-runtime-aws-reader` sends AWS credentials
+to `203.0.113.23` when required.
 
 ---
 

@@ -33,7 +33,7 @@ fn mixed_lockfile_triggers_every_rule_and_matches_the_schema() {
     );
     let report = json_report(&out);
 
-    let expected: BTreeSet<String> = (1..=12).map(|n| format!("LW{n:03}")).collect();
+    let expected: BTreeSet<String> = (1..=13).map(|n| format!("LW{n:03}")).collect();
     assert_eq!(rule_ids(&report), expected);
 
     let errors = schema::validate(&load_schema(), &report);
@@ -193,13 +193,13 @@ fn out_flag_writes_a_file() {
 }
 
 #[test]
-fn rules_command_lists_twelve_rules() {
+fn rules_command_lists_thirteen_rules() {
     let out = lockwatch()
         .args(["rules", "--format", "json"])
         .output()
         .expect("run");
     let rules: Vec<Value> = serde_json::from_slice(&out.stdout).expect("json");
-    assert_eq!(rules.len(), 12);
+    assert_eq!(rules.len(), 13);
     assert_eq!(rules[0]["id"], "LW001");
     assert_eq!(rules[11]["severity"], "critical");
 }

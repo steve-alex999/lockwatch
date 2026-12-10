@@ -37,7 +37,7 @@ use oxc_syntax::scope::ScopeFlags;
 use super::text::{hosts_in_string, shannon_entropy, LineIndex};
 use super::{
     fallback, is_credential_path, is_secret_env_name, normalize_module, Hit, HostHit, JsFacts,
-    LongString, CHILD_PROCESS_FUNCTIONS, NETWORK_MODULES,
+    LongString, CHILD_PROCESS_FUNCTIONS, HOST_INFO_FUNCTIONS, NETWORK_MODULES,
 };
 
 /// Strings longer than this are recorded for the obfuscation rule.
@@ -606,6 +606,10 @@ impl<'s> Collector<'s> {
                 }
                 "vm" if member.starts_with("runIn") || member == "compileFunction" => {
                     self.record_dynamic(call.span, &format!("vm.{member}"));
+                }
+                "os" if HOST_INFO_FUNCTIONS.contains(&member.as_str()) => {
+                    let hit = self.hit(call.span, format!("os.{member}"));
+                    Self::push(&mut self.facts.host_info, hit);
                 }
                 _ => {}
             }

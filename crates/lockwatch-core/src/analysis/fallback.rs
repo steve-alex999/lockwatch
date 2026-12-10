@@ -26,6 +26,7 @@ static VM_RUN: LazyRegex =
     LazyRegex::new(r"\bvm\.(runInThisContext|runInNewContext|runInContext|compileFunction)\s*\(");
 static STRING_LITERAL: LazyRegex =
     LazyRegex::new(r#""(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`"#);
+static HOST_INFO: LazyRegex = LazyRegex::new(r"\bos\.(hostname|userInfo|networkInterfaces)\s*\(");
 static READ_FILE: LazyRegex = LazyRegex::new(r"\b(readFileSync|readFile|createReadStream)\b");
 
 pub fn analyze(source: &str) -> JsFacts {
@@ -113,6 +114,12 @@ pub fn analyze(source: &str) -> JsFacts {
             });
         }
     }
+    for caps in HOST_INFO.captures_iter(source) {
+        if let (Some(whole), Some(name)) = (caps.get(0), caps.get(1)) {
+            let detail = format!("os.{}", name.as_str());
+            facts.host_info.push(hit(whole.start(), &detail));
+        }
+    }
     facts.reads_files = READ_FILE.is_match(source);
 
     // Keep the lists bounded, like the AST path does.
@@ -122,6 +129,7 @@ pub fn analyze(source: &str) -> JsFacts {
         &mut facts.network,
         &mut facts.secret_env_reads,
         &mut facts.credential_paths,
+        &mut facts.host_info,
         &mut facts.dynamic_code,
     ] {
         list.truncate(50);

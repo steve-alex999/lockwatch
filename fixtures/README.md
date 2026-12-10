@@ -4,8 +4,8 @@ Everything here is synthetic and written for this repository. Nothing in
 this directory is real malware, and nothing is ever executed: lockwatch only
 unpacks and reads these files.
 
-- `packages/malicious/`: 43 small packages, each showing one or more risky
-  behaviours (LW001 to LW012), including tricky variants: split strings,
+- `packages/malicious/`: 44 small packages, each showing one or more risky
+  behaviours (LW001 to LW013), including tricky variants: split strings,
   aliased `require`, base64-decoded module names, minified code, ES modules,
   a file the parser cannot read, and helpers required by the install file.
 - `packages/benign/`: 14 packages that look suspicious but are fine (native

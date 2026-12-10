@@ -78,6 +78,12 @@ pub struct PackageContext {
     pub install_files: BTreeSet<String>,
     pub install_inline: Vec<InlineScript>,
     pub install_shell: Vec<ShellScript>,
+    /// JavaScript files that run when the package is used rather than
+    /// installed: `main`, `exports` and `bin` targets, plus the local files
+    /// they require (up to [`ENTRY_REQUIRE_DEPTH`] levels deep), with
+    /// `"import"` or `"command"` as the kind. Install-time files are left
+    /// out (the install rules cover them).
+    pub entry_files: BTreeMap<String, &'static str>,
     /// Registry metadata, if it could be fetched.
     pub metadata: Option<Packument>,
     /// Set when the tarball failed integrity verification (LW012). The
@@ -88,6 +94,9 @@ pub struct PackageContext {
     /// Notes for the report (files skipped, metadata unavailable, ...).
     pub warnings: Vec<String>,
 }
+
+/// How many levels of local `require`s are followed from an entry point.
+pub const ENTRY_REQUIRE_DEPTH: usize = 3;
 
 /// Is this a file Node would run as JavaScript?
 fn is_js(path: &str) -> bool {
@@ -243,11 +252,27 @@ impl PackageContext {
             }
         }
 
-        // 2. Analyse every JavaScript file, plus install targets whatever
-        //    their extension (e.g. `node install` runs the file `install`).
+        // What runs when the package is imported or used as a command? `bin`
+        // files often have no extension (`bin/tool` with a shebang).
+        let mut direct_entry_files: BTreeMap<String, &'static str> = BTreeMap::new();
+        for (kind, spec) in manifest.entry_points() {
+            if let Some(path) = resolve_module(&file_set, "", &spec) {
+                if !path.ends_with(".json") && !path.ends_with(".node") {
+                    direct_entry_files.entry(path).or_insert(kind);
+                }
+            }
+        }
+
+        // 2. Analyse every JavaScript file, plus install and entry targets
+        //    whatever their extension (e.g. `node install` runs `install`).
         let to_analyse: Vec<&str> = files
             .iter()
-            .filter(|f| f.analysed && (is_js(&f.path) || direct_install_files.contains(&f.path)))
+            .filter(|f| {
+                f.analysed
+                    && (is_js(&f.path)
+                        || direct_install_files.contains(&f.path)
+                        || direct_entry_files.contains_key(&f.path))
+            })
             .map(|f| f.path.as_str())
             .collect();
         // `par_iter` (rayon) spreads the work over all CPU cores.
@@ -274,6 +299,31 @@ impl PackageContext {
             }
         }
 
+        // 4. Files required by entry files run on import too, a few levels
+        //    deep (breadth first, so each file gets the nearest entry's kind).
+        let mut entry_files: BTreeMap<String, &'static str> = BTreeMap::new();
+        let mut frontier: Vec<(String, &'static str)> = direct_entry_files.into_iter().collect();
+        for _ in 0..=ENTRY_REQUIRE_DEPTH {
+            let mut next = Vec::new();
+            for (file, kind) in frontier {
+                if entry_files.contains_key(&file) {
+                    continue;
+                }
+                let Some(facts) = js.get(&file) else { continue };
+                entry_files.insert(file.clone(), kind);
+                let dir = file.rsplit_once('/').map_or("", |(d, _)| d);
+                for spec in &facts.local_requires {
+                    if let Some(path) = resolve_module(&file_set, dir, spec) {
+                        if js.contains_key(&path) && !entry_files.contains_key(&path) {
+                            next.push((path, kind));
+                        }
+                    }
+                }
+            }
+            frontier = next;
+        }
+        entry_files.retain(|path, _| !install_files.contains(path));
+
         PackageContext {
             name: name.to_string(),
             version: version.to_string(),
@@ -284,6 +334,7 @@ impl PackageContext {
             install_files,
             install_inline,
             install_shell,
+            entry_files,
             metadata,
             integrity_mismatch: None,
             now,
@@ -395,6 +446,46 @@ mod tests {
         assert_eq!(ctx.install_inline.len(), 1);
         assert_eq!(ctx.install_sources().len(), 4);
         assert_eq!(ctx.js.len(), 4);
+    }
+
+    #[test]
+    fn finds_entry_files_and_what_they_require() {
+        let manifest = br#"{"name":"x","version":"1.0.0","main":"lib/index.js",
+            "bin":{"x":"bin/x"},"scripts":{"postinstall":"node setup.js"}}"#;
+        let ctx = PackageContext::from_files(
+            "x",
+            "1.0.0",
+            &[
+                ("package.json", manifest),
+                ("lib/index.js", b"require('./a'); require('../setup.js');"),
+                ("lib/a.js", b"require('./b');"),
+                ("lib/b.js", b"require('./c');"),
+                ("lib/c.js", b"require('./d');"),
+                ("lib/d.js", b"1"),
+                ("bin/x", b"#!/usr/bin/env node\nrequire('../lib/a');"),
+                ("setup.js", b"1"),
+                ("unused.js", b"1"),
+            ],
+            None,
+            0,
+        );
+        let entries: Vec<(&str, &str)> = ctx
+            .entry_files
+            .iter()
+            .map(|(p, k)| (p.as_str(), *k))
+            .collect();
+        // d.js is four requires away from lib/index.js; setup.js is
+        // install-time; unused.js is never required.
+        assert_eq!(
+            entries,
+            [
+                ("bin/x", "command"),
+                ("lib/a.js", "command"),
+                ("lib/b.js", "command"),
+                ("lib/c.js", "command"),
+                ("lib/index.js", "import"),
+            ]
+        );
     }
 
     #[test]

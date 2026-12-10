@@ -61,6 +61,10 @@ pub struct JsFacts {
     pub secret_env_reads: Vec<Hit>,
     /// String literals naming credential files such as `.npmrc`.
     pub credential_paths: Vec<Hit>,
+    /// Calls that collect details about the machine and its user:
+    /// `os.hostname()`, `os.userInfo()`, `os.networkInterfaces()`
+    /// (detail = function name). Used by LW013.
+    pub host_info: Vec<Hit>,
     /// The file calls a file-reading function (`readFileSync`, ...).
     pub reads_files: bool,
     /// `eval`, `new Function`, `vm.runIn*`, `require(<computed>)`.
@@ -118,6 +122,9 @@ pub const CHILD_PROCESS_FUNCTIONS: [&str; 7] = [
     "spawnSync",
     "fork",
 ];
+
+/// `os` functions that describe the machine or its user (rule LW013).
+pub const HOST_INFO_FUNCTIONS: [&str; 3] = ["hostname", "userInfo", "networkInterfaces"];
 
 /// Environment variable names that look like secrets (rule LW005).
 /// Matched case-insensitively.

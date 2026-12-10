@@ -92,6 +92,7 @@ fn main() -> Result<(), BoxError> {
         "lwfx-new-maintainer",
         "lwfx-hidden-elf",
         "lwfx-tampered",
+        "lwfx-runtime-aws-reader",
         "lwfx-ok-node-gyp",
         "lwfx-ok-env-config",
         "lwfx-ok-http-client",

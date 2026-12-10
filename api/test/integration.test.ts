@@ -77,7 +77,7 @@ describe.skipIf(!bin)("API + real lockwatch binary (offline fixtures)", () => {
     // made. The Rust fixture tests cover LW009 with a fixed --now.
     rules.delete("LW009");
     expect([...rules].sort()).toEqual(
-      Array.from({ length: 12 }, (_, i) => `LW${String(i + 1).padStart(3, "0")}`).filter(
+      Array.from({ length: 13 }, (_, i) => `LW${String(i + 1).padStart(3, "0")}`).filter(
         (id) => id !== "LW009",
       ),
     );
@@ -99,6 +99,6 @@ describe.skipIf(!bin)("API + real lockwatch binary (offline fixtures)", () => {
       await sleep(100);
     }
     expect(job.status).toBe("done");
-    expect(job.report.summary.packages_scanned).toBe(57);
+    expect(job.report.summary.packages_scanned).toBe(58);
   });
 });
