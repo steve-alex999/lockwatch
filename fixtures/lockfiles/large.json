@@ -131,14 +131,34 @@
       "resolved": "https://registry.npmjs.org/lodahs/-/lodahs-1.0.0.tgz",
       "version": "1.0.0"
     },
+    "node_modules/lwfx-cli-beacon": {
+      "integrity": "sha512-S4cY8miY75tbHcK0228ivOlACRsPSDY/Jvf+Ycp8w5pjeCWuZXX5Hq1kPum7f+rVC8d700pSZwFeOKghhjLcCA==",
+      "resolved": "https://registry.npmjs.org/lwfx-cli-beacon/-/lwfx-cli-beacon-1.0.0.tgz",
+      "version": "1.0.0"
+    },
+    "node_modules/lwfx-cli-beacon/node_modules/cross_env": {
+      "integrity": "sha512-NHTYH2KV0Yr0aO4qjsjzJhx1+1P/mKLvyCJaNIXVe7GTvGeMXIGC6IqJzs4JlgOytZ8xU3aEc0zxWLL/ejfgfA==",
+      "resolved": "https://registry.npmjs.org/cross_env/-/cross_env-1.0.0.tgz",
+      "version": "1.0.0"
+    },
+    "node_modules/lwfx-cli-beacon/node_modules/expresss": {
+      "integrity": "sha512-xcsxLwxjfhezmG7A/09NpH+LRum+H1Qpn9Ujo2zLblob+4sa5WYXb0XWvHt0I/VJo8oFSzYz47413Q0d28YnrA==",
+      "resolved": "https://registry.npmjs.org/expresss/-/expresss-1.0.0.tgz",
+      "version": "1.0.0"
+    },
+    "node_modules/lwfx-cli-beacon/node_modules/lodahs": {
+      "integrity": "sha512-dUt6GFFUzsYAva/ILdYbelhOeMY0hzJaYX626ZOUYwk8lgY7eZOIV98v38dju6lv56X1+LY1FCtlUbVqdIwEqQ==",
+      "resolved": "https://registry.npmjs.org/lodahs/-/lodahs-1.0.0.tgz",
+      "version": "1.0.0"
+    },
+    "node_modules/lwfx-cli-beacon/node_modules/lwfx-base64-sh": {
+      "integrity": "sha512-dA6fG8NKIILQfHRUbZiAYsr2+hFCZqA8zZdmW65S1N6HPtKCs3cOk4wxHONT0TnRkIc3ifuypOm8mVdGY/iYRA==",
+      "resolved": "https://registry.npmjs.org/lwfx-base64-sh/-/lwfx-base64-sh-1.0.0.tgz",
+      "version": "1.0.0"
+    },
     "node_modules/lwfx-computed-require": {
       "integrity": "sha512-D8VD6FhZLf2tH1ulnuwI4EPkugt/orKYkwLLlYO/wqj28BR3uri0bqCIveBbP52+g6favtD0jP629T7K3PyHfQ==",
       "resolved": "https://registry.npmjs.org/lwfx-computed-require/-/lwfx-computed-require-1.0.0.tgz",
-      "version": "1.0.0"
-    },
-    "node_modules/lwfx-computed-require/node_modules/cross_env": {
-      "integrity": "sha512-NHTYH2KV0Yr0aO4qjsjzJhx1+1P/mKLvyCJaNIXVe7GTvGeMXIGC6IqJzs4JlgOytZ8xU3aEc0zxWLL/ejfgfA==",
-      "resolved": "https://registry.npmjs.org/cross_env/-/cross_env-1.0.0.tgz",
       "version": "1.0.0"
     },
     "node_modules/lwfx-computed-require/node_modules/expresss": {
@@ -156,14 +176,14 @@
       "resolved": "https://registry.npmjs.org/lwfx-base64-sh/-/lwfx-base64-sh-1.0.0.tgz",
       "version": "1.0.0"
     },
+    "node_modules/lwfx-computed-require/node_modules/lwfx-cli-beacon": {
+      "integrity": "sha512-S4cY8miY75tbHcK0228ivOlACRsPSDY/Jvf+Ycp8w5pjeCWuZXX5Hq1kPum7f+rVC8d700pSZwFeOKghhjLcCA==",
+      "resolved": "https://registry.npmjs.org/lwfx-cli-beacon/-/lwfx-cli-beacon-1.0.0.tgz",
+      "version": "1.0.0"
+    },
     "node_modules/lwfx-cp-aliased-require": {
       "integrity": "sha512-/6Qo8TGtYnrodFmdTp6GGqhAeimVocm/nHIlXMqUuQeeBnbGi0UC6bN8iv15G0syX//BkaBUQrWKH/91FgT3ag==",
       "resolved": "https://registry.npmjs.org/lwfx-cp-aliased-require/-/lwfx-cp-aliased-require-1.0.0.tgz",
-      "version": "1.0.0"
-    },
-    "node_modules/lwfx-cp-aliased-require/node_modules/expresss": {
-      "integrity": "sha512-xcsxLwxjfhezmG7A/09NpH+LRum+H1Qpn9Ujo2zLblob+4sa5WYXb0XWvHt0I/VJo8oFSzYz47413Q0d28YnrA==",
-      "resolved": "https://registry.npmjs.org/expresss/-/expresss-1.0.0.tgz",
       "version": "1.0.0"
     },
     "node_modules/lwfx-cp-aliased-require/node_modules/lodahs": {
@@ -176,6 +196,11 @@
       "resolved": "https://registry.npmjs.org/lwfx-base64-sh/-/lwfx-base64-sh-1.0.0.tgz",
       "version": "1.0.0"
     },
+    "node_modules/lwfx-cp-aliased-require/node_modules/lwfx-cli-beacon": {
+      "integrity": "sha512-S4cY8miY75tbHcK0228ivOlACRsPSDY/Jvf+Ycp8w5pjeCWuZXX5Hq1kPum7f+rVC8d700pSZwFeOKghhjLcCA==",
+      "resolved": "https://registry.npmjs.org/lwfx-cli-beacon/-/lwfx-cli-beacon-1.0.0.tgz",
+      "version": "1.0.0"
+    },
     "node_modules/lwfx-cp-aliased-require/node_modules/lwfx-computed-require": {
       "integrity": "sha512-D8VD6FhZLf2tH1ulnuwI4EPkugt/orKYkwLLlYO/wqj28BR3uri0bqCIveBbP52+g6favtD0jP629T7K3PyHfQ==",
       "resolved": "https://registry.npmjs.org/lwfx-computed-require/-/lwfx-computed-require-1.0.0.tgz",
@@ -186,14 +211,14 @@
       "resolved": "https://registry.npmjs.org/lwfx-cp-base64-module/-/lwfx-cp-base64-module-1.0.0.tgz",
       "version": "1.0.0"
     },
-    "node_modules/lwfx-cp-base64-module/node_modules/lodahs": {
-      "integrity": "sha512-dUt6GFFUzsYAva/ILdYbelhOeMY0hzJaYX626ZOUYwk8lgY7eZOIV98v38dju6lv56X1+LY1FCtlUbVqdIwEqQ==",
-      "resolved": "https://registry.npmjs.org/lodahs/-/lodahs-1.0.0.tgz",
-      "version": "1.0.0"
-    },
     "node_modules/lwfx-cp-base64-module/node_modules/lwfx-base64-sh": {
       "integrity": "sha512-dA6fG8NKIILQfHRUbZiAYsr2+hFCZqA8zZdmW65S1N6HPtKCs3cOk4wxHONT0TnRkIc3ifuypOm8mVdGY/iYRA==",
       "resolved": "https://registry.npmjs.org/lwfx-base64-sh/-/lwfx-base64-sh-1.0.0.tgz",
+      "version": "1.0.0"
+    },
+    "node_modules/lwfx-cp-base64-module/node_modules/lwfx-cli-beacon": {
+      "integrity": "sha512-S4cY8miY75tbHcK0228ivOlACRsPSDY/Jvf+Ycp8w5pjeCWuZXX5Hq1kPum7f+rVC8d700pSZwFeOKghhjLcCA==",
+      "resolved": "https://registry.npmjs.org/lwfx-cli-beacon/-/lwfx-cli-beacon-1.0.0.tgz",
       "version": "1.0.0"
     },
     "node_modules/lwfx-cp-base64-module/node_modules/lwfx-computed-require": {
@@ -211,9 +236,9 @@
       "resolved": "https://registry.npmjs.org/lwfx-cp-destructured/-/lwfx-cp-destructured-1.0.0.tgz",
       "version": "1.0.0"
     },
-    "node_modules/lwfx-cp-destructured/node_modules/lwfx-base64-sh": {
-      "integrity": "sha512-dA6fG8NKIILQfHRUbZiAYsr2+hFCZqA8zZdmW65S1N6HPtKCs3cOk4wxHONT0TnRkIc3ifuypOm8mVdGY/iYRA==",
-      "resolved": "https://registry.npmjs.org/lwfx-base64-sh/-/lwfx-base64-sh-1.0.0.tgz",
+    "node_modules/lwfx-cp-destructured/node_modules/lwfx-cli-beacon": {
+      "integrity": "sha512-S4cY8miY75tbHcK0228ivOlACRsPSDY/Jvf+Ycp8w5pjeCWuZXX5Hq1kPum7f+rVC8d700pSZwFeOKghhjLcCA==",
+      "resolved": "https://registry.npmjs.org/lwfx-cli-beacon/-/lwfx-cli-beacon-1.0.0.tgz",
       "version": "1.0.0"
     },
     "node_modules/lwfx-cp-destructured/node_modules/lwfx-computed-require": {

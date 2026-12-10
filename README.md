@@ -12,7 +12,7 @@
   <a href="#-the-problem">The problem</a> ·
   <a href="#-quick-start">Quick start</a> ·
   <a href="#-how-it-works">How it works</a> ·
-  <a href="#-the-12-rules">The 12 rules</a> ·
+  <a href="#-the-13-rules">The 13 rules</a> ·
   <a href="#-how-well-it-works">How well it works</a> ·
   <a href="#-development">Development</a>
 </p>
@@ -178,7 +178,7 @@ Without Docker: `cd api && npm ci && npm run build && LOCKWATCH_BIN=../target/re
 ## 🔍 How it works
 
 <p align="center">
-  <img src="docs/img/pipeline.svg" alt="Five steps: read the lockfile, fetch and verify every tarball, unpack safely, analyse with 12 rules, score and report. Nothing is ever executed." width="880">
+  <img src="docs/img/pipeline.svg" alt="Five steps: read the lockfile, fetch and verify every tarball, unpack safely, analyse with 13 rules, score and report. Nothing is ever executed." width="880">
 </p>
 
 - **Verify before reading.** Each tarball must match the `integrity` hash in
@@ -223,10 +223,11 @@ Details: [docs/RULES.md](docs/RULES.md) and [docs/DECISIONS.md](docs/DECISIONS.m
 
 </details>
 
-## 📋 The 12 rules
+## 📋 The 13 rules
 
 "Install-time" means code that runs during `npm install`: the install
-scripts, the files they run, and the files those require. Full definitions,
+scripts, the files they run, and the files those require. "On import" means
+the code `main`, `exports` and `bin` run. Full definitions,
 examples and known false positives: [docs/RULES.md](docs/RULES.md).
 
 | Rule | Catches | Severity |
@@ -243,6 +244,7 @@ examples and known false positives: [docs/RULES.md](docs/RULES.md).
 | **LW010** New maintainer | This version was published by someone new | 🟡 medium |
 | **LW011** Unexpected binary | An executable file the package does not explain | ⚪ low |
 | **LW012** Tampered | The tarball does not match the lockfile's integrity hash | 🔴 critical |
+| **LW013** Sends data out on import | Code that runs on import or as a command uses the network with a request-bin host, or a bare public IP plus secrets or host details (`os.hostname()`) | 🟠 high |
 
 ## 📊 How well it works
 

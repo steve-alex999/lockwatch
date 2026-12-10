@@ -60,7 +60,7 @@
       "additionalProperties": false,
       "properties": {
         "rule_id": {
-          "enum": ["LW001", "LW002", "LW003", "LW004", "LW005", "LW006", "LW007", "LW008", "LW009", "LW010", "LW011", "LW012"]
+          "enum": ["LW001", "LW002", "LW003", "LW004", "LW005", "LW006", "LW007", "LW008", "LW009", "LW010", "LW011", "LW012", "LW013"]
         },
         "severity": { "$ref": "#/$defs/severity" },
         "package": { "type": "string" },

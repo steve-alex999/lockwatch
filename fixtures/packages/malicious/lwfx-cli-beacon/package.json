@@ -1,0 +1,8 @@
+{
+  "name": "lwfx-cli-beacon",
+  "version": "1.0.0",
+  "description": "FIXTURE (malicious pattern): no install script; its command sends the host name and user to a hard-coded IP",
+  "bin": {
+    "lwfx-cli-beacon": "bin/cli"
+  }
+}
