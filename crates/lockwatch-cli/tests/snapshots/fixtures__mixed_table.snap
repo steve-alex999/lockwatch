@@ -2,7 +2,7 @@
 source: crates/lockwatch-cli/tests/fixtures.rs
 expression: stable
 ---
-lockwatch 0.1.0: 13 packages from mixed.json scanned in [duration]
+lockwatch 0.2.0: 13 packages from mixed.json scanned in [duration]
 
 PACKAGE                        LEVEL     SCORE  RULES
 lwfx-steal-env-token@1.0.0     critical    100  LW001, LW004, LW005
